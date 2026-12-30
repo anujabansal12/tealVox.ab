@@ -2120,31 +2120,7 @@
       showView("prompter");
     }
 
-    function setPrompterSpeed(val)
     function setPrompterSpeed(val) {
-  prompterSpeed = Number(val);
-  prompterSpeedSlider.value = prompterSpeed;
-  prompterSpeedVal.textContent = `${prompterSpeed.toFixed(2).replace(/\.00$/, "")}x`;
-  speedChips.forEach((chip) => {
-    chip.classList.toggle("active", Number(chip.dataset.speed) === prompterSpeed);
-  });
-}
-
-let prompterFontRem = 1.65;
-function applyPrompterFontSize() {
-  prompterFontRem = Math.min(2.6, Math.max(1.15, prompterFontRem));
-  prompterText.style.setProperty("--prompter-font-size", `${prompterFontRem}rem`);
-}
-document.getElementById("btn-font-smaller").addEventListener("click", () => {
-  prompterFontRem -= 0.2;
-  applyPrompterFontSize();
-});
-document.getElementById("btn-font-larger").addEventListener("click", () => {
-  prompterFontRem += 0.2;
-  applyPrompterFontSize();
-});
-applyPrompterFontSize();
-    {
       prompterSpeed = Number(val);
       prompterSpeedSlider.value = prompterSpeed;
       prompterSpeedVal.textContent = `${prompterSpeed.toFixed(2).replace(/\.00$/, "")}x`;
@@ -2152,6 +2128,22 @@ applyPrompterFontSize();
         chip.classList.toggle("active", Number(chip.dataset.speed) === prompterSpeed);
       });
     }
+
+    let prompterFontRem = 1.65;
+    function applyPrompterFontSize() {
+      prompterFontRem = Math.min(2.6, Math.max(1.15, prompterFontRem));
+      prompterText.style.setProperty("--prompter-font-size", `${prompterFontRem}rem`);
+    }
+    document.getElementById("btn-font-smaller").addEventListener("click", () => {
+      prompterFontRem -= 0.2;
+      applyPrompterFontSize();
+    });
+    document.getElementById("btn-font-larger").addEventListener("click", () => {
+      prompterFontRem += 0.2;
+      applyPrompterFontSize();
+    });
+    applyPrompterFontSize();
+    
 
     function prompterLoop(timestamp) {
       if (!isPrompterPlaying) return;

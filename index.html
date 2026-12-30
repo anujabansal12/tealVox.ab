@@ -1795,27 +1795,40 @@
     }
 
     function playTick(isFinal = false) {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-      try {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const boost = ctx.createGain();
+    const compressor = ctx.createDynamicsCompressor();
 
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(isFinal ? 520 : 880, now);
-        osc.frequency.exponentialRampToValueAtTime(isFinal ? 260 : 320, now + 0.045);
+    osc.type = isFinal ? "sawtooth" : "square";
+    osc.frequency.setValueAtTime(isFinal ? 560 : 1040, now);
+    osc.frequency.exponentialRampToValueAtTime(isFinal ? 240 : 380, now + 0.075);
 
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(isFinal ? 0.28 : 0.16, now + 0.004);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(isFinal ? 0.95 : 0.75, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
 
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.055);
-      } catch (err) {}
-    }
+    boost.gain.value = 3.5;
+
+    compressor.threshold.value = -12;
+    compressor.knee.value = 18;
+    compressor.ratio.value = 8;
+    compressor.attack.value = 0.002;
+    compressor.release.value = 0.08;
+
+    osc.connect(gain);
+    gain.connect(boost);
+    boost.connect(compressor);
+    compressor.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.095);
+  } catch (err) {}
+}
 
     function loadSettings() {
       try {

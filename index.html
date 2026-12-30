@@ -632,13 +632,13 @@
     }
 
     .prompter-text {
-      font-family: var(--font-serif);
-      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
-      line-height: 1.65;
-      color: var(--text-primary);
-      padding: 130px 0 240px;
-      letter-spacing: -0.005em;
-    }
+  font-family: var(--font-serif);
+  font-size: var(--prompter-font-size, clamp(1.3rem, 2.3vw, 1.85rem));
+  line-height: 1.72;
+  color: var(--text-primary);
+  padding: 130px 0 240px;
+  letter-spacing: -0.005em;
+}
 
     .prompter-controls {
       width: 100%;
@@ -1081,7 +1081,10 @@
       <div id="prompter-tip" class="prompter-tip" style="display: none;">
         <strong>Articulation Tip:</strong> Want sharper diction? Try placing a clean pencil horizontally between your teeth while reading this aloud—then remove it and read it again to feel the difference.
       </div>
-
+<div class="action-row" style="margin-bottom: 0.65rem;">
+  <button id="btn-font-smaller" type="button" class="btn-glass">A-</button>
+  <button id="btn-font-larger" type="button" class="btn-glass">A+</button>
+</div>
       <div id="prompter-window" class="prompter-window">
         <div id="prompter-text" class="prompter-text"></div>
       </div>
@@ -2117,7 +2120,31 @@
       showView("prompter");
     }
 
+    function setPrompterSpeed(val)
     function setPrompterSpeed(val) {
+  prompterSpeed = Number(val);
+  prompterSpeedSlider.value = prompterSpeed;
+  prompterSpeedVal.textContent = `${prompterSpeed.toFixed(2).replace(/\.00$/, "")}x`;
+  speedChips.forEach((chip) => {
+    chip.classList.toggle("active", Number(chip.dataset.speed) === prompterSpeed);
+  });
+}
+
+let prompterFontRem = 1.65;
+function applyPrompterFontSize() {
+  prompterFontRem = Math.min(2.6, Math.max(1.15, prompterFontRem));
+  prompterText.style.setProperty("--prompter-font-size", `${prompterFontRem}rem`);
+}
+document.getElementById("btn-font-smaller").addEventListener("click", () => {
+  prompterFontRem -= 0.2;
+  applyPrompterFontSize();
+});
+document.getElementById("btn-font-larger").addEventListener("click", () => {
+  prompterFontRem += 0.2;
+  applyPrompterFontSize();
+});
+applyPrompterFontSize();
+    {
       prompterSpeed = Number(val);
       prompterSpeedSlider.value = prompterSpeed;
       prompterSpeedVal.textContent = `${prompterSpeed.toFixed(2).replace(/\.00$/, "")}x`;
@@ -2133,7 +2160,8 @@
       prompterLastTime = timestamp;
 
       // Base speed: 34 px/sec at 1x -> 8.5 px/sec at 0.25x, 68 px/sec at 2x
-      const pixelsPerSec = 34 * prompterSpeed;
+     const baseRate = currentMode === "twister" ? 16 : 20;
+const pixelsPerSec = baseRate * prompterSpeed;
       prompterScrollPos += pixelsPerSec * dt;
       prompterWindow.scrollTop = prompterScrollPos;
 

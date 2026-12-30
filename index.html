@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AnujaDeRot</title>
-  <meta name="description" content="Fight brain rot—spin a curated free Substack essay, impromptu prompt, weird Wikipedia article, tongue twister, or teleprompter reading challenge. Created by @anujaaa.bansal." />
+  <title>tealVox.ab</title>
+  <meta name="description" content="Spin a curated free Substack essay, impromptu prompt, weird Wikipedia article, tongue twister, or teleprompter reading challenge. Created by @anujaaa.bansal." />
   <link rel="canonical" href="https://anujabansal12.github.io/Stack-Out-Loud/" />
   <meta name="google-site-verification" content="LgLcPXoQb3pPrJvcG-G9M-DeTBkVscf3dBc1DqXPfB4" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='600' font-size='40' fill='%232dd4bf'%3EA%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='600' font-size='40' fill='%232dd4bf'%3EtV%3C/text%3E%3C/svg%3E"
   />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
 
   <!-- Mobile Web App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AnujaDeRot" />
+ <meta name="apple-mobile-web-app-title" content="tealVox.ab" />
   <meta name="theme-color" content="#020817" />
 
   <!-- Google Fonts: Fraunces & DM Sans -->
@@ -159,33 +159,39 @@
       display: flex;
     }
 
-    .ready-grid {
+.ready-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(220px, 0.78fr) minmax(320px, 1.42fr);
+      grid-template-columns: auto minmax(320px, 1.42fr);
       gap: clamp(2rem, 5vw, 4.5rem);
       align-items: center;
     }
 
     .brand-column {
-      text-align: left;
-      padding-left: clamp(0rem, 2vw, 1.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: clamp(0rem, 1.5vw, 1rem);
     }
 
     .logo {
       font-family: var(--font-serif);
-      font-size: clamp(3.4rem, 7.2vw, 6.1rem);
+      font-size: clamp(3.2rem, 6.2vw, 5.4rem);
       font-weight: 500;
       letter-spacing: -0.02em;
       color: var(--text-primary);
-      line-height: 0.98;
+      line-height: 1;
       text-shadow: 0 4px 28px rgba(2, 8, 23, 0.65);
-      display: flex;
-      flex-direction: column;
-      gap: 0.12em;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: baseline;
+      white-space: nowrap;
+      /* Rotates 90° vertically on desktop without clipping off-screen */
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
     }
 
-    .logo .amp {
+    .logo .teal-word {
       font-style: italic;
       color: var(--accent-teal);
     }
@@ -867,7 +873,7 @@
       text-align: center;
     }
 
-    @media (max-width: 900px) {
+   @media (max-width: 900px) {
       .ready-grid {
         grid-template-columns: 1fr;
         gap: 1.75rem;
@@ -879,10 +885,11 @@
       }
 
       .logo {
+        writing-mode: horizontal-tb;
+        transform: none;
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: center;
-        gap: 0.28em;
         font-size: clamp(2.4rem, 10vw, 3.6rem);
       }
     }
@@ -931,11 +938,9 @@
     <!-- VIEW 1: HOME / READY (Split Layout) -->
     <section id="view-ready" class="view active" aria-label="Prompt Spinner">
       <div class="ready-grid">
-        <header class="brand-column">
+       <header class="brand-column">
           <h1 class="logo">
-            <span>Anuja</span>
-            <span class="amp">De</span>
-            <span>Rot</span>
+            <span class="teal-word">teal</span><span>Vox.ab</span>
           </h1>
         </header>
 

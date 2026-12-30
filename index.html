@@ -4,19 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AnujaDeRot</title>
-<meta name="description" content="Fight brain rot—spin a curated free Substack essay or impromptu prompt, research with a built-in timer, and practice speaking out loud. Created by @anujaaa.bansal." />
-<link rel="canonical" href="https://anujabansal12.github.io/Stack-Out-Loud/" />
+  <meta name="description" content="Fight brain rot—spin a curated free Substack essay, impromptu prompt, weird Wikipedia article, tongue twister, or teleprompter reading challenge. Created by @anujaaa.bansal." />
+  <link rel="canonical" href="https://anujabansal12.github.io/Stack-Out-Loud/" />
   <meta name="google-site-verification" content="LgLcPXoQb3pPrJvcG-G9M-DeTBkVscf3dBc1DqXPfB4" />
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23020817'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-weight='600' font-size='40' fill='%232dd4bf'%3EA%3C/text%3E%3C/svg%3E"
   />
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+
   <!-- Mobile Web App Meta Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Stack Out Loud" />
+  <meta name="apple-mobile-web-app-title" content="AnujaDeRot" />
   <meta name="theme-color" content="#020817" />
 
   <!-- Google Fonts: Fraunces & DM Sans -->
@@ -161,7 +162,7 @@
     .ready-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: minmax(240px, 0.85fr) minmax(320px, 1.35fr);
+      grid-template-columns: minmax(220px, 0.78fr) minmax(320px, 1.42fr);
       gap: clamp(2rem, 5vw, 4.5rem);
       align-items: center;
     }
@@ -204,15 +205,19 @@
 
     /* Controls & Frameless Title Stage */
     .mode-toggle {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      padding: 0.28rem;
-      border-radius: 999px;
+      gap: 0.28rem;
+      padding: 0.34rem;
+      border-radius: 26px;
       background: var(--surface-glass);
       border: 1px solid var(--border-subtle);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       margin-bottom: 1rem;
+      max-width: 100%;
     }
 
     .mode-btn {
@@ -221,13 +226,18 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      padding: 0.58rem 1.25rem;
+      padding: 0.54rem 1.05rem;
       border-radius: 999px;
       cursor: pointer;
       transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
       white-space: nowrap;
+    }
+
+    .mode-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .mode-btn.active {
@@ -238,11 +248,11 @@
     }
 
     .instruction-text {
-      max-width: 500px;
+      max-width: 540px;
       font-size: 0.92rem;
       line-height: 1.5;
       color: var(--text-secondary);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       text-shadow: 0 2px 14px rgba(2, 8, 23, 0.85);
     }
 
@@ -332,6 +342,14 @@
       color: var(--text-primary);
     }
 
+    .wiki-blurb {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.45;
+      margin-top: 0.1rem;
+    }
+
     .article-link-btn {
       display: inline-flex;
       align-items: center;
@@ -345,8 +363,6 @@
       font-size: 0.84rem;
       font-weight: 500;
       text-decoration: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
@@ -476,7 +492,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-teal);
-      max-width: 520px;
+      max-width: 560px;
       line-height: 1.45;
       margin-bottom: 0.65rem;
     }
@@ -548,6 +564,150 @@
       font-size: 0.88rem;
       color: var(--text-muted);
       margin-bottom: 1.65rem;
+    }
+
+    /* VIEW 5: TELEPROMPTER */
+    .prompter-view {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .prompter-header {
+      margin-bottom: 0.75rem;
+    }
+
+    .prompter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .prompter-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .prompter-tip {
+      margin: 0.65rem auto 1rem;
+      max-width: 680px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--accent-teal-hover);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .prompter-window {
+      position: relative;
+      width: 100%;
+      height: clamp(270px, 44vh, 390px);
+      overflow-y: auto;
+      background: rgba(2, 8, 23, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 0 clamp(1.25rem, 4vw, 2.75rem);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: left;
+      scroll-behavior: auto;
+      margin-bottom: 1.15rem;
+    }
+
+    .prompter-window::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .prompter-window::-webkit-scrollbar-thumb {
+      background: rgba(45, 212, 191, 0.35);
+      border-radius: 999px;
+    }
+
+    .prompter-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      line-height: 1.65;
+      color: var(--text-primary);
+      padding: 130px 0 240px;
+      letter-spacing: -0.005em;
+    }
+
+    .prompter-controls {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1rem 1.25rem;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      margin-bottom: 1.15rem;
+    }
+
+    .speed-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .speed-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      white-space: nowrap;
+    }
+
+    .speed-badge {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-teal-hover);
+      min-width: 3.6rem;
+      text-align: right;
+    }
+
+    .speed-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .speed-chip {
+      appearance: none;
+      border: 1px solid var(--border-faint);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .speed-chip.active,
+    .speed-chip:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-text-dark);
+      background: var(--accent-teal);
+      font-weight: 600;
     }
 
     /* Footer */
@@ -695,42 +855,6 @@
       cursor: pointer;
     }
 
-    .csv-box {
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border-faint);
-      margin-bottom: 1.5rem;
-    }
-
-    .csv-input-row {
-      display: flex;
-      gap: 0.5rem;
-      margin-top: 0.55rem;
-    }
-
-    .csv-input {
-      flex: 1;
-      min-width: 0;
-      padding: 0.65rem 0.85rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(2, 8, 23, 0.65);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      outline: none;
-    }
-
-    .csv-input:focus {
-      border-color: var(--accent-teal);
-    }
-
-    .csv-note {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 0.4rem;
-      line-height: 1.4;
-    }
-
     .modal-footer {
       display: flex;
       flex-direction: column;
@@ -781,8 +905,9 @@
         flex: 1 1 auto;
       }
 
-      .csv-input-row {
-        flex-direction: column;
+      .mode-btn {
+        font-size: 0.78rem;
+        padding: 0.48rem 0.85rem;
       }
     }
   </style>
@@ -790,7 +915,7 @@
 <body>
   <div class="aurora-vignette" aria-hidden="true"></div>
 
-  <!-- Top-Right Creator Badge -->
+  <!-- Top Creator Badge -->
   <div class="top-bar">
     <a
       href="https://www.instagram.com/anujaaa.bansal/"
@@ -816,11 +941,20 @@
 
         <div class="stage-column">
           <div class="mode-toggle" role="tablist" aria-label="Prompt Mode">
+            <button id="mode-substack" class="mode-btn active" role="tab" aria-selected="true">
+              Substack Essay
+            </button>
             <button id="mode-cuff" class="mode-btn" role="tab" aria-selected="false">
               Impromptu
             </button>
-            <button id="mode-substack" class="mode-btn active" role="tab" aria-selected="true">
-              Substack Essay
+            <button id="mode-wiki" class="mode-btn" role="tab" aria-selected="false">
+              Weird Wiki
+            </button>
+            <button id="mode-twister" class="mode-btn" role="tab" aria-selected="false">
+              Tongue Twisters
+            </button>
+            <button id="mode-reading" class="mode-btn" role="tab" aria-selected="false">
+              Reading Challenge
             </button>
           </div>
 
@@ -850,6 +984,7 @@
             <button id="btn-spin" class="btn-primary">Spin</button>
             <button id="btn-start-research" class="btn-glass">Start 10 min research</button>
             <button id="btn-start-speech-direct" class="btn-glass" style="display: none;">Start 2 min speech</button>
+            <button id="btn-open-prompter" class="btn-glass" style="display: none;">Open Teleprompter</button>
             <button id="btn-open-settings" class="btn-glass btn-icon" aria-label="Open Settings" title="Settings">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="3"></circle>
@@ -931,6 +1066,46 @@
       <div class="action-row" style="margin-top: 1rem;">
         <button id="btn-pause-resume" class="btn-glass">Pause</button>
         <button id="btn-spin-next" class="btn-primary" style="display: none;">Spin Next</button>
+        <button class="btn-link js-close-timer">Close</button>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TELEPROMPTER (Tongue Twisters & Reading Challenge) -->
+    <section id="view-prompter" class="view prompter-view" aria-label="Teleprompter">
+      <div class="prompter-header">
+        <div id="prompter-label" class="micro-label">TELEPROMPTER</div>
+        <h2 id="prompter-title" class="prompter-title">Title</h2>
+        <div id="prompter-meta" class="prompter-meta"></div>
+      </div>
+
+      <div id="prompter-tip" class="prompter-tip" style="display: none;">
+        <strong>Articulation Tip:</strong> Want sharper diction? Try placing a clean pencil horizontally between your teeth while reading this aloud—then remove it and read it again to feel the difference.
+      </div>
+
+      <div id="prompter-window" class="prompter-window">
+        <div id="prompter-text" class="prompter-text"></div>
+      </div>
+
+      <div class="prompter-controls">
+        <div class="speed-row">
+          <span class="speed-label">Speed</span>
+          <input id="prompter-speed" type="range" min="0.25" max="2" step="0.25" value="1" />
+          <span id="prompter-speed-val" class="speed-badge">1.00x</span>
+        </div>
+        <div class="speed-presets">
+          <button class="speed-chip" data-speed="0.5">0.5x</button>
+          <button class="speed-chip" data-speed="0.75">0.75x</button>
+          <button class="speed-chip active" data-speed="1">1x</button>
+          <button class="speed-chip" data-speed="1.25">1.25x</button>
+          <button class="speed-chip" data-speed="1.5">1.5x</button>
+          <button class="speed-chip" data-speed="2">2x</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-prompter-play" class="btn-primary">Start Scrolling</button>
+        <button id="btn-prompter-reset" class="btn-glass">Reset to Top</button>
+        <button id="btn-prompter-next" class="btn-glass">Spin Next</button>
         <button class="btn-link js-close-timer">Close</button>
       </div>
     </section>
@@ -1061,7 +1236,337 @@
       { title: "Why is curiosity important in adulthood?" }
     ];
 
-    const STORAGE_KEY = "stack_and_speak_settings_v1";
+    const WEIRD_WIKI_PAGES = [
+      {
+        title: "Great Emu War",
+        publication: "History · Bizarre",
+        note: "Australia sent soldiers with machine guns to fight emus in 1932—and lost.",
+        url: "https://en.wikipedia.org/wiki/Emu_War"
+      },
+      {
+        title: "Dancing Plague of 1518",
+        publication: "Bizarre",
+        note: "Dozens of residents in Strasbourg inexplicably danced for days without stopping.",
+        url: "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+      },
+      {
+        title: "Voynich Manuscript",
+        publication: "Mystery",
+        note: "An illustrated codex written in an unknown script that nobody has decoded.",
+        url: "https://en.wikipedia.org/wiki/Voynich_manuscript"
+      },
+      {
+        title: "Great Molasses Flood",
+        publication: "History",
+        note: "A massive storage tank burst in Boston, sending a wave of molasses through the streets.",
+        url: "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+      },
+      {
+        title: "Emperor Norton",
+        publication: "Bizarre",
+        note: "A man in 19th-century San Francisco declared himself Emperor of the United States.",
+        url: "https://en.wikipedia.org/wiki/Emperor_Norton"
+      },
+      {
+        title: "Disappearance of Michael Rockefeller",
+        publication: "Mystery",
+        note: "The disappearance of a member of the Rockefeller family during an expedition in New Guinea.",
+        url: "https://en.wikipedia.org/wiki/Michael_Rockefeller"
+      },
+      {
+        title: "Tunguska Event",
+        publication: "Science / Mystery",
+        note: "A gigantic explosion flattened a vast Siberian forest in 1908.",
+        url: "https://en.wikipedia.org/wiki/Tunguska_event"
+      },
+      {
+        title: "Phantom Time Hypothesis",
+        publication: "Conspiracy / History",
+        note: "A controversial theory claims that approximately 300 years of medieval history were fabricated.",
+        url: "https://en.wikipedia.org/wiki/Phantom_time_conspiracy_theory"
+      },
+      {
+        title: "The Great Stink",
+        publication: "History",
+        note: "London's unbearable sewage crisis in 1858 forced major changes to the city's sanitation system.",
+        url: "https://en.wikipedia.org/wiki/Great_Stink"
+      },
+      {
+        title: "Lead Masks Case",
+        publication: "Mystery",
+        note: "Two men were found dead in Brazil wearing homemade lead eye masks, alongside a mysterious note.",
+        url: "https://en.wikipedia.org/wiki/Lead_masks_case"
+      },
+      {
+        title: "Max Headroom Signal Hijacking",
+        publication: "Mystery / Technology",
+        note: "Someone interrupted Chicago TV broadcasts in 1987 with a bizarre masked appearance.",
+        url: "https://en.wikipedia.org/wiki/Max_Headroom_signal_hijacking"
+      },
+      {
+        title: "Falcon Lake Incident",
+        publication: "Mystery",
+        note: "An unusual and controversial reported encounter near Falcon Lake.",
+        url: "https://en.wikipedia.org/wiki/Falcon_Lake_Incident"
+      },
+      {
+        title: "Green Children of Woolpit",
+        publication: "Historical Mystery",
+        note: "Two mysterious green-skinned children reportedly appeared in an English village in the 12th century.",
+        url: "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+      },
+      {
+        title: "Exploding Whale",
+        publication: "Bizarre",
+        note: "A dead whale was deliberately blown up in Oregon in 1970. The result was spectacularly disastrous.",
+        url: "https://en.wikipedia.org/wiki/Exploding_whale"
+      },
+      {
+        title: "Operation Mincemeat",
+        publication: "Military History",
+        note: "British intelligence used a dead body and an elaborate false identity to deceive Nazi Germany in WWII.",
+        url: "https://en.wikipedia.org/wiki/Operation_Mincemeat"
+      },
+      {
+        title: "Emperor of the United States",
+        publication: "Bizarre / History",
+        note: "The strange history of people claiming imperial authority over the United States.",
+        url: "https://en.wikipedia.org/wiki/Emperor_of_the_United_States"
+      },
+      {
+        title: "Man in the Iron Mask",
+        publication: "Historical Mystery",
+        note: "A mysterious French prisoner whose identity remained concealed for decades.",
+        url: "https://en.wikipedia.org/wiki/Man_in_the_Iron_Mask"
+      },
+      {
+        title: "Project MKUltra",
+        publication: "Psychology / History",
+        note: "A secret CIA programme involving experiments on human behaviour, drugs, and mind control.",
+        url: "https://en.wikipedia.org/wiki/MKUltra"
+      },
+      {
+        title: "2003 Northeast Blackout",
+        publication: "Technology / History",
+        note: "A massive power failure left millions of people across North America without electricity.",
+        url: "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003"
+      },
+      {
+        title: "Dyatlov Pass Incident",
+        publication: "Mystery",
+        note: "Nine Soviet hikers died under mysterious circumstances in the Ural Mountains in 1959.",
+        url: "https://en.wikipedia.org/wiki/Dyatlov_Pass_incident"
+      },
+      {
+        title: "Year Without a Summer",
+        publication: "Science / History",
+        note: "In 1816, unusual global climate conditions caused summer temperatures to plummet and crops to fail.",
+        url: "https://en.wikipedia.org/wiki/Year_Without_a_Summer"
+      },
+      {
+        title: "Cadaver Synod",
+        publication: "Bizarre / History",
+        note: "A medieval pope's corpse was exhumed and put on trial by another pope. Yes, seriously.",
+        url: "https://en.wikipedia.org/wiki/Cadaver_Synod"
+      },
+      {
+        title: "Numbers Stations",
+        publication: "Mystery / Espionage",
+        note: "Mysterious radio stations broadcast sequences of numbers, believed to be encrypted messages for spies.",
+        url: "https://en.wikipedia.org/wiki/Numbers_station"
+      },
+      {
+        title: "List of Unsolved Historical Mysteries",
+        publication: "Rabbit Hole",
+        note: "Disappearances, unexplained deaths, and historical puzzles.",
+        url: "https://en.wikipedia.org/wiki/List_of_unsolved_problems"
+      },
+      {
+        title: "List of Unusual Deaths in the Renaissance",
+        publication: "Rabbit Hole",
+        note: "Some genuinely unbelievable historical incidents.",
+        url: "https://en.wikipedia.org/wiki/List_of_unusual_deaths_in_the_Renaissance"
+      },
+      {
+        title: "List of Unusual Deaths",
+        publication: "Rabbit Hole",
+        note: "Strange and unusual deaths throughout history.",
+        url: "https://en.wikipedia.org/wiki/List_of_unusual_deaths"
+      }
+    ];
+
+    const TONGUE_TWISTERS = [
+      {
+        title: "The Shrewd Shopkeeper",
+        level: "Advanced",
+        focus: "SH / S / CH",
+        text: "Shelly's shop stood sharply between a shabby shoe store and a shining silver showroom. She sold freshly stitched shirts, striped shawls, shiny shoes and surprisingly expensive shoulder bags. One Thursday, three cheerful shoppers rushed through the shop, searching for short-sleeved shirts and shimmering silk scarves. Shelly swiftly showed them several stylish selections, but the shoppers suddenly started shouting about suspiciously short sleeves. She assured them that the shirts had been carefully stitched, thoroughly checked and freshly shipped. Still, the shoppers shuffled, whispered and scrutinised every stitch before selecting six shirts, seven shawls and sixteen silver shoestrings. By sunset, Shelly's shop looked spectacularly scattered, yet she smiled proudly at her successful shopping season."
+      },
+      {
+        title: "The Railway Repairman",
+        level: "Advanced",
+        focus: "R / L / TR",
+        text: "Rarely does a railway repairman receive recognition for repairing remarkably rusty railway tracks. Richard regularly travelled through rural railway routes, replacing rattling railings and reinforcing unreliable railway bridges. One rainy morning, he realised that three railway regulators had reported recurring irregularities along the northern railway line. Rather than rushing recklessly, Richard carefully reviewed the records, retraced the route and recorded every relevant irregularity. His reliable railway crew worked relentlessly, removing rotten rails and replacing remarkably rigid railway reinforcements. Meanwhile, restless travellers repeatedly complained about delayed trains and unreliable railway services. Richard remained remarkably relaxed, reassuring the railway authorities that regular repairs would restore reliable railway operations."
+      },
+      {
+        title: "The Peculiar Professor",
+        level: "Advanced",
+        focus: "B / P / PR",
+        text: "Professor Benjamin Prentice proudly presented his peculiar psychological principles during a prestigious public programme. His presentation primarily concerned people's persistent preference for predictable patterns and previously proven practices. Unfortunately, the projector repeatedly malfunctioned, producing blurry pictures and partially printed paragraphs. Benjamin patiently paused, pressed several buttons and persuaded the perplexed technician to inspect the problematic projector. The technician discovered that a particularly problematic plug had been improperly positioned behind the presentation platform. After precisely placing the plug, the projector promptly produced perfectly proportioned pictures. Benjamin proceeded with his presentation, explaining how perception, prejudice and personal preferences profoundly influence people's perspectives. The audience applauded enthusiastically, particularly appreciating his practical explanation of psychological patterns."
+      },
+      {
+        title: "The Three Thoughtful Thieves",
+        level: "Advanced",
+        focus: "TH / T / F",
+        text: "Three thoughtful thieves thought they could thoroughly transform their thoroughly thoughtless theft into a thrilling theatrical performance. They travelled through thirty-three towns, collecting thick theatre tickets and three thousand theatrical photographs. Their fourth attempt, however, thoroughly threatened their carefully constructed theatrical theory. A thoughtful theatre owner noticed their thoroughly theatrical behaviour and thoughtfully threatened to telephone the authorities. The thieves tried to thank him, though their threatening thoughts thoroughly betrayed their intentions. They threw their theatrical photographs through the theatre's northern entrance and hurried towards the thirteenth railway platform. There, they discovered that their three thousand tickets had somehow travelled through three different ticket counters. Their thoroughly theatrical adventure therefore ended with three thoroughly confused thieves."
+      },
+      {
+        title: "The Vicious Weather Reporter",
+        level: "Advanced",
+        focus: "V / W / R",
+        text: "Victoria was a weather reporter who worried whenever violent winds swept through western villages. Whenever weather warnings were withdrawn, she wondered whether weather watchers were genuinely willing to risk travelling through vulnerable valleys. One Wednesday, while visiting a riverside weather station, Victoria witnessed whirlwinds violently whipping the water towards the western railway wall. Without wasting valuable seconds, she warned village residents to withdraw from the vulnerable waterfront. Several villagers were reluctant, believing that the weather would gradually weaken without causing serious damage. Victoria repeatedly verified the weather readings, reviewed the wind velocity and revised her warning. Within minutes, powerful winds overwhelmed the riverside walkway, proving that Victoria's warnings were worth respecting."
+      },
+      {
+        title: "The Clumsy Glass Collector",
+        level: "Advanced",
+        focus: "CL / GL / GR",
+        text: "Glen collected glittering glass globes, green glass glasses and gracefully engraved glass ornaments. His greatest pleasure was arranging his growing glass collection according to colour, clarity and craftsmanship. One gloomy afternoon, while cleaning a particularly delicate glass globe, Glen accidentally knocked three glass containers against a glittering glass cabinet. The glass containers clattered, the cabinet trembled and several carefully arranged glass ornaments gradually slipped towards the ground. Glen grabbed the green glass globe, gripped the golden glass handle and desperately tried to gather the remaining glass pieces. Unfortunately, his slippery gloves prevented him from grasping the smallest glass fragments. By the time his grandmother arrived, Glen was standing completely still, surrounded by glittering glass and glaring at his gloves."
+      },
+      {
+        title: "The Busy Baker's Breakfast",
+        level: "Advanced",
+        focus: "BR / BL / PL",
+        text: "Brenda's bakery became particularly busy before breakfast because people preferred her freshly baked blueberry bread and buttery breakfast biscuits. Every morning, Brenda blended brown butter, crushed blueberries and blended blackberries before preparing her bestselling breakfast pastries. Her brother, Bradley, brought brightly coloured baking bowls, while their younger cousin, Blake, carefully placed brown breadboards beside the bakery's biggest baking table. One particularly busy morning, Bradley mistakenly mixed black pepper with powdered baking ingredients, producing a surprisingly bitter batch of blueberry biscuits. Brenda blamed Bradley, Bradley blamed Blake, and Blake blamed the broken blender. Eventually, they discovered that the black pepper had been placed beside the baking powder by their absent-minded baker. Despite the disastrous breakfast, the bakery remained brilliantly busy."
+      },
+      {
+        title: "The Judge's Difficult Decision",
+        level: "Advanced",
+        focus: "J / G / DGE",
+        text: "Judge Jonathan genuinely struggled to distinguish justified judgments from generally accepted judicial assumptions. During a judicial conference, he discussed a controversial judgment concerning genuine grievances, exaggerated allegations and unjustified governmental restrictions. Several junior judges suggested different judicial approaches, generating considerable disagreement about judicial discretion. Jonathan gently reminded them that judging requires more than simply judging the apparent justice of a particular situation. A judge must examine the evidence, distinguish relevant circumstances and justify every judicial conclusion through established legal principles. One junior judge genuinely misunderstood the suggestion and immediately challenged Jonathan's judicial judgment. Jonathan just smiled, gently adjusted his glasses and suggested that the junior judge should judge the judgment only after genuinely understanding its reasoning."
+      },
+      {
+        title: "The Frustrated Florist",
+        level: "Advanced",
+        focus: "F / FL / FR",
+        text: "Florence frequently filled fresh flower frames with fragrant freesia, fragile flowers and freshly fashioned floral arrangements. Her florist shop flourished because customers found her floral creations refreshingly different from familiar flower arrangements. Friday was particularly frustrating because frantic customers frequently requested flowers for fourteen different functions. Florence's favourite florist friend, Francis, frequently forwarded fresh flower photographs from faraway flower farms. Unfortunately, the photographs featured flowers that Florence had frequently failed to find in local flower markets. Frustrated but focused, Florence finally found fresh French freesias from a friendly flower farmer. She fashioned fourteen fantastic floral arrangements before Friday's final function, finishing the frantic flower-filled afternoon with remarkable finesse."
+      },
+      {
+        title: "The Whispering Wilderness",
+        level: "Advanced",
+        focus: "W / WH / S / SH",
+        text: "While wandering through the whispering wilderness, William witnessed several white wolves wandering beside a shallow stream. The wolves watched him cautiously while wild swans swept silently across the shimmering water. William wished to photograph the wonderful wilderness without disturbing its delicate wildlife. However, whenever he shifted his weight, dry branches cracked beneath his shoes, sending startled squirrels scrambling towards the surrounding shrubs. He whispered reassuringly, hoping that his soft voice would prevent further disturbance. Suddenly, a sharp whistle sounded somewhere beyond the western woodland. William turned swiftly, wondering whether another wildlife watcher was searching for the same wandering wolves. Within seconds, the wilderness returned to its strangely peaceful silence."
+      },
+      {
+        title: "The Dramatic Detective",
+        level: "Advanced",
+        focus: "DR / CR / STR",
+        text: "Detective Christopher carefully reconstructed the extraordinary circumstances surrounding a strangely structured criminal conspiracy. The investigation revealed that several strangers had secretly transferred restricted documents through three different transportation routes. Christopher cross-checked every statement, scrutinised the strongest evidence and reconstructed the suspected criminals' increasingly complicated strategy. His assistant, Frederick, suggested that the criminals had deliberately created distracting circumstances to frustrate the investigation. Christopher disagreed, arguing that the contradictory descriptions were more significant than the apparently straightforward explanations. Together, they tracked three suspicious transactions, discovered a previously overlooked registration and identified a strangely structured correspondence network. The investigation progressed steadily, although Christopher remained particularly concerned about the extraordinary precision with which the criminals had concealed their communications."
+      },
+      {
+        title: "The Brilliant Linguist",
+        level: "Advanced",
+        focus: "LINGUISTIC MIX",
+        text: "Linguist Lydia loved learning languages, particularly languages containing complicated combinations of consonants and unfamiliar pronunciations. She frequently compared French expressions, English idioms and regional linguistic variations to understand how people communicated differently. Her greatest challenge was distinguishing subtle pronunciation differences without unnecessarily exaggerating individual sounds. While researching linguistic similarities, Lydia discovered that several apparently unrelated languages shared surprisingly similar structural patterns. She enthusiastically explained these observations during a linguistic lecture, demonstrating how pronunciation, perception and cultural interaction influence language development. Unfortunately, her enthusiastic explanations became increasingly complicated as she introduced phonological classifications and grammatical distinctions. Nevertheless, Lydia patiently clarified every confusing concept, proving that complicated linguistic principles could be communicated through carefully constructed explanations."
+      },
+      {
+        title: "The Suspicious Scientist",
+        level: "Advanced",
+        focus: "SCIENCE / S / Z",
+        text: "Scientist Samuel specialised in studying strange substances suspected of producing surprisingly significant scientific reactions. Several successive experiments suggested that certain substances behaved differently under specific environmental circumstances. Samuel suspected that the unusual results were associated with inconsistent measurements rather than suspicious chemical substances. Consequently, he systematically separated the samples, sterilised the scientific instruments and repeated the supposedly successful experiments. His assistant, Sebastian, suggested switching several solutions to simplify the scientific procedure. Samuel refused, insisting that scientific certainty requires sufficient scrutiny and scientifically sound experimentation. After several successful repetitions, Samuel established that the suspicious substance was actually sensitive to slight temperature fluctuations. His scientific discovery subsequently strengthened the laboratory's safety standards and improved its experimental procedures."
+      },
+      {
+        title: "The Royal Rivalry",
+        level: "Advanced",
+        focus: "R / L / TH / W",
+        text: "The royal relatives rarely realised how ridiculously competitive their royal responsibilities had become. Prince Frederick regularly challenged Princess Florence to participate in elaborate royal celebrations, while the royal household struggled to maintain its reputation for refined hospitality. Their rivalry gradually reached ridiculous proportions when Frederick arranged a royal reception without informing Florence. Florence retaliated by organising a remarkably lavish royal luncheon, inviting several royal representatives and influential relatives. The royal residence consequently witnessed two rival receptions, three different royal orchestras and an extraordinarily confusing arrangement of royal refreshments. Rather than resolving their rivalry, the royal relatives repeatedly criticised each other's arrangements. Eventually, their royal grandmother reminded them that royal responsibilities required considerably more cooperation than competition."
+      },
+      {
+        title: "The Final Speaking Challenge",
+        level: "Expert",
+        focus: "ALL-SOUND COMBINATION",
+        text: "Precisely practising pronunciation requires persistent patience, particularly when complicated consonant combinations repeatedly challenge the speaker's coordination. A particularly proficient presenter must pronounce precise phrases without producing unnecessarily prolonged pauses or painfully misplaced syllables. Rapid repetition rarely produces reliable results when the speaker prioritises speed over accuracy. Instead, deliberate articulation demands disciplined breathing, carefully controlled rhythm and consistently clear consonant production. Speakers should gradually strengthen their ability to distinguish similar sounds, especially when several difficult syllables appear within a single sentence. Nevertheless, maintaining clarity becomes increasingly challenging when unfamiliar vocabulary, complicated sentence structures and continuous speaking exercises are combined. The truly exceptional speaker therefore understands that impressive pronunciation is not merely a performance of speed, but a demonstration of precision, patience, practice and complete control over spoken language."
+      }
+    ];
+
+    const READING_CHALLENGES = [
+      {
+        title: "The Illusion of Productivity",
+        level: "Intermediate–Advanced",
+        text: "We live in a society where being busy is often mistaken for being productive. People proudly discuss their exhausting schedules, endless responsibilities and increasingly complicated routines. However, there is a considerable difference between occupying your time and actually making meaningful progress. Productivity is not necessarily about completing twenty different tasks in a single afternoon. Sometimes, it involves identifying one particularly important responsibility and giving it your undivided attention. Unfortunately, distractions have become so deeply integrated into our everyday routines that concentrating on a single activity feels unusually difficult. We frequently confuse movement with progress, information with knowledge, and ambition with achievement. This phenomenon creates an illusion of accomplishment while preventing us from examining whether our efforts are producing anything substantial. Perhaps the real challenge is not finding additional hours in the day, but developing the discipline to use the available hours intelligently."
+      },
+      {
+        title: "The Psychology of First Impressions",
+        level: "Intermediate–Advanced",
+        text: "Human beings are remarkably efficient at forming impressions, sometimes within just a few seconds of encountering another person. We observe their expressions, interpret their gestures and unconsciously evaluate their appearance before knowing anything meaningful about their personality. Psychologists often associate this tendency with cognitive shortcuts, which allow the brain to process enormous amounts of information without consciously examining every detail. Although these shortcuts are convenient, they can also produce inaccurate assumptions and deeply rooted prejudices. Someone who appears exceptionally confident might actually be struggling with insecurity, while an individual who initially seems unfriendly might simply feel uncomfortable in unfamiliar surroundings. The difficulty lies in recognising that our interpretations are not necessarily objective representations of reality. A first impression might provide an interesting starting point, but treating it as a permanent conclusion can prevent us from discovering someone's actual character."
+      },
+      {
+        title: "The Disappearing Art of Conversation",
+        level: "Intermediate–Advanced",
+        text: "Conversations have gradually become shorter, faster and increasingly dependent on digital communication. We send messages, exchange reactions and participate in countless online discussions, yet meaningful conversations sometimes feel surprisingly uncommon. The ability to communicate effectively involves much more than constructing grammatically correct sentences. It requires patience, attentiveness, emotional intelligence and the willingness to understand perspectives that might contradict our own. Unfortunately, many people listen primarily to formulate their next response rather than genuinely understand what another person is expressing. This habit transforms conversations into competitions where everyone wants to establish their superiority instead of exchanging ideas. A meaningful conversation should create an opportunity for intellectual exploration, mutual understanding and occasionally uncomfortable disagreement. Perhaps we should become less concerned about sounding impressive and more interested in asking thoughtful questions. After all, communication becomes valuable when people feel understood rather than merely heard."
+      },
+      {
+        title: "Why We Romanticise the Past",
+        level: "Intermediate–Advanced",
+        text: "Have you ever remembered an ordinary afternoon from several years ago and suddenly felt that life was somehow more beautiful back then? This emotional experience is closely associated with nostalgia, a psychological phenomenon that influences how we interpret our personal memories. Interestingly, our recollections are not always accurate representations of previous experiences. The human brain selectively preserves certain emotional details while gradually weakening others, sometimes making difficult periods appear considerably more pleasant than they actually were. We remember familiar surroundings, childhood friendships and seemingly insignificant moments, while overlooking the frustrations that accompanied them. This selective reconstruction creates an idealised version of the past, allowing us to experience comfort whenever the present becomes overwhelming. However, constantly comparing our current circumstances with an edited version of yesterday can prevent us from appreciating opportunities that exist today. Perhaps the past deserves affection, but it should not become a place where we permanently escape from the present."
+      },
+      {
+        title: "The Paradox of Modern Freedom",
+        level: "Advanced",
+        text: "Modern society offers individuals an extraordinary range of choices, from professional opportunities and educational qualifications to personal lifestyles and geographical mobility. At first glance, this abundance appears to represent the ultimate expression of freedom. However, having countless alternatives does not necessarily make decision-making easier. In fact, excessive possibilities can produce hesitation, dissatisfaction and persistent uncertainty. Psychologists sometimes describe this experience through the concept of choice overload, suggesting that an overwhelming number of alternatives can make individuals less satisfied with their eventual decisions. We begin comparing our actual circumstances with imaginary possibilities, wondering whether another university, profession, relationship or geographical location might have produced a better outcome. Consequently, freedom becomes accompanied by an unexpected psychological burden. Perhaps genuine independence does not involve keeping every possibility available indefinitely. It might instead require the courage to make deliberate decisions, accept their consequences and resist the temptation to constantly reconsider every alternative."
+      },
+      {
+        title: "The Invisible Influence of Language",
+        level: "Advanced",
+        text: "Language is considerably more influential than we generally acknowledge. The words we choose can determine how people interpret situations, understand disagreements and develop opinions about unfamiliar subjects. Consider the difference between describing someone as stubborn and describing them as determined. Although both expressions might refer to similar behaviour, they communicate noticeably different judgments. This illustrates how linguistic framing influences perception without necessarily changing the underlying facts. Politicians, advertisers, journalists and public institutions frequently employ this technique to construct particular interpretations of reality. Even ordinary conversations contain subtle examples of persuasion through carefully selected vocabulary. However, recognising linguistic influence does not mean becoming suspicious of every sentence we encounter. Instead, it requires developing sufficient awareness to distinguish factual information from emotional suggestion. The more carefully we examine language, the more effectively we can communicate our own thoughts without unintentionally manipulating the understanding of others."
+      },
+      {
+        title: "The Cost of Constant Comparison",
+        level: "Advanced",
+        text: "One of the most exhausting psychological habits is comparing our personal progress with somebody else's achievements. Social media has intensified this tendency by providing continuous access to carefully selected representations of other people's lives. We encounter impressive professional accomplishments, expensive holidays, extraordinary physical transformations and apparently effortless success. What remains invisible, however, is the uncertainty, disappointment and repetitive effort that might have preceded those achievements. This creates an inaccurate comparison between our ordinary experiences and someone else's carefully presented highlights. Gradually, satisfaction becomes dependent on external validation rather than personal development. We begin evaluating our intelligence, appearance and professional potential through standards established by people whose circumstances we barely understand. Such comparisons can undermine confidence and generate unnecessary competition. Personal progress requires a more meaningful measurement system, one that considers individual circumstances, previous limitations and genuine improvements rather than constantly searching for evidence that somebody else is doing better."
+      },
+      {
+        title: "When Confidence Becomes Arrogance",
+        level: "Advanced",
+        text: "Confidence is generally considered an admirable quality, particularly in professional environments where individuals are expected to communicate their opinions convincingly. However, confidence becomes counterproductive when it develops into an unwillingness to acknowledge mistakes. A genuinely confident person can express disagreement without humiliating others, defend an argument without becoming unnecessarily aggressive and accept criticism without interpreting every suggestion as a personal attack. Arrogance, on the other hand, frequently disguises insecurity beneath exaggerated certainty. It creates an environment where individuals prioritise appearing knowledgeable over actually acquiring knowledge. This distinction becomes particularly important in leadership positions, where decisions affect people who might not have equal opportunities to express their concerns. Effective leadership requires intellectual humility, emotional stability and the ability to reconsider previously established assumptions. The strongest individual in a discussion is not necessarily the person who speaks the loudest, but the one who can recognise when their understanding needs improvement."
+      },
+      {
+        title: "The Mystery of Human Memory",
+        level: "Advanced",
+        text: "Memory is often treated as though it were a recording device that accurately preserves everything we experience. In reality, remembering is a considerably more complicated psychological process involving reconstruction, interpretation and emotional association. Every time we recall an experience, our brain retrieves selected information and reconstructs the event using whatever details remain accessible. This means that memories can gradually change, sometimes without our conscious awareness. An emotionally significant incident might become associated with details that were never particularly important when it originally occurred. Similarly, repeated discussions about an event can influence how confidently we remember particular aspects of it. This phenomenon has important implications for eyewitness testimony, interpersonal disagreements and even our understanding of personal identity. If two individuals remember the same incident differently, it does not automatically establish that one of them is deliberately lying. Human memory is fascinating precisely because it is both essential to our existence and surprisingly vulnerable to distortion."
+      },
+      {
+        title: "The Fear of Being Ordinary",
+        level: "Advanced",
+        text: "There is an increasingly popular expectation that every individual must accomplish something extraordinary to justify their existence. We are encouraged to develop exceptional careers, establish influential networks, discover remarkable talents and constantly distinguish ourselves from everyone around us. Although ambition can encourage personal development, the obsession with exceptional achievement can also create unnecessary psychological pressure. Ordinary experiences gradually begin appearing inadequate, even when they provide genuine satisfaction and emotional stability. People become uncomfortable with predictable routines, modest accomplishments and periods of life that do not produce publicly recognisable achievements. This raises an interesting question: why have we started treating an ordinary existence as something that requires justification? Perhaps the desire to become exceptional sometimes prevents us from understanding what actually makes life meaningful. A successful life does not necessarily have to be spectacular, financially extravagant or admired by thousands of strangers. It should, at the very least, be a life that its owner genuinely recognises as their own."
+      },
+      {
+        title: "The Architecture of a Convincing Argument",
+        level: "Advanced",
+        text: "A convincing argument is not simply a collection of impressive statements delivered with confidence and persuasive vocabulary. Its effectiveness depends on the logical relationship between its premises, supporting evidence and ultimate conclusion. An individual might possess excellent communication skills yet construct an argument containing contradictory assumptions or unsupported generalisations. This is precisely why critical thinking is essential to meaningful intellectual discussion. Before accepting a conclusion, we should examine the reasoning through which it has been established. Does the available evidence genuinely support the proposition? Have alternative explanations been considered? Is the speaker confusing correlation with causation, or presenting personal experience as universally applicable evidence? These questions help distinguish genuine reasoning from superficial persuasion. Furthermore, acknowledging the limitations of an argument does not necessarily weaken it. On the contrary, recognising uncertainty and addressing reasonable objections can significantly strengthen its credibility. Intellectual honesty is often more persuasive than exaggerated certainty."
+      },
+      {
+        title: "The Changing Meaning of Success",
+        level: "Advanced",
+        text: "The meaning of success has undergone considerable transformation across different generations and cultural environments. Traditionally, professional stability, financial security and social recognition were frequently regarded as essential indicators of a successful existence. Today, however, individuals increasingly associate success with personal freedom, emotional well-being, meaningful relationships and the ability to exercise control over their time. Neither interpretation is universally correct because personal circumstances influence what people consider valuable. Someone responsible for supporting an entire family might prioritise financial security, while another individual might value professional independence above a predictable income. The difficulty arises when people adopt external definitions of achievement without examining whether those definitions correspond with their actual priorities. A prestigious designation might provide recognition without necessarily producing satisfaction. Similarly, an unconventional career might offer fulfilment despite attracting limited social approval. Ultimately, success becomes meaningful when external accomplishments are consistent with internal values rather than merely satisfying expectations established by somebody else."
+      },
+      {
+        title: "Why Silence Makes Us Uncomfortable",
+        level: "Advanced",
+        text: "Silence is an interesting feature of human interaction because it can communicate several different emotions without requiring a single spoken word. Sometimes it represents comfort, reflection and mutual understanding. On other occasions, it creates embarrassment, uncertainty or the uncomfortable impression that something important remains unsaid. Modern communication has made prolonged silence increasingly unfamiliar. We fill empty moments with notifications, background entertainment and unnecessary conversations, often without recognising how frequently we avoid being alone with our thoughts. Psychologically, silence can create an opportunity for introspection, allowing individuals to process complicated emotions and examine experiences that ordinary distractions might otherwise conceal. However, becoming comfortable with silence requires patience because reflection does not always produce immediate answers. Some questions become clearer only after we stop demanding instant explanations. Perhaps silence should not always be interpreted as an absence of communication. Sometimes, it provides the necessary space for understanding what constant conversation prevents us from noticing."
+      },
+      {
+        title: "The Responsibility of Independent Thinking",
+        level: "Advanced",
+        text: "Independent thinking is frequently celebrated as an essential characteristic of an intelligent individual, yet practising it consistently requires considerable intellectual discipline. It involves examining established beliefs, questioning popular assumptions and remaining willing to reconsider conclusions when convincing evidence emerges. Unfortunately, people sometimes mistake disagreement for independent thinking, assuming that rejecting conventional opinions automatically makes their perspectives more sophisticated. This is another form of intellectual conformity, except that it operates in opposition to mainstream ideas rather than in agreement with them. Genuine independent reasoning requires something more demanding: the ability to evaluate arguments without becoming emotionally attached to the identity associated with a particular viewpoint. It also requires distinguishing personal preferences from objectively verifiable information. An intelligent individual should not feel compelled to disagree with every popular opinion or support every unconventional proposition. The objective is not to appear different, but to develop conclusions through careful examination, logical consistency and an honest willingness to change one's mind."
+      },
+      {
+        title: "The Discipline of Becoming Better",
+        level: "Advanced",
+        text: "Personal development is frequently presented as an exciting journey involving dramatic transformations and extraordinary achievements. However, the reality is generally less glamorous and considerably more repetitive. Improvement often requires performing ordinary activities consistently, particularly when motivation becomes unreliable. Learning a language, developing professional competence or improving physical fitness involves numerous periods when progress appears almost invisible. During these phases, individuals frequently become impatient and begin questioning whether their efforts are producing meaningful results. This is where discipline becomes particularly important. Unlike motivation, which fluctuates according to circumstances and emotional conditions, discipline encourages individuals to maintain their commitments despite temporary inconvenience. Nevertheless, consistency should not be confused with mindless repetition. Effective development also requires reflection, constructive criticism and the willingness to modify ineffective strategies. Becoming better is therefore not simply about working harder every day. It involves understanding what deserves attention, identifying persistent weaknesses and gradually developing the competence to overcome them."
+      }
+    ];
+
+    const STORAGE_KEY = "anujaderot_settings_v2";
     const RING_CIRCUMFERENCE = 2 * Math.PI * 112;
 
     let settings = {
@@ -1074,40 +1579,74 @@
 
     let substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
     let currentMode = "substack";
-    let currentIndex = 0;
     let timerInterval = null;
     let isPaused = false;
     let remainingSeconds = 0;
     let totalSeconds = 0;
     let elapsedSeconds = 0;
     let isShuffling = false;
-    let shuffledBag = [];
 
-function getNextUnseenIndex(listLength) {
-  if (shuffledBag.length === 0) {
-    shuffledBag = Array.from({ length: listLength }, (_, i) => i);
-    // Fisher-Yates shuffle
-    for (let i = shuffledBag.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffledBag[i], shuffledBag[j]] = [shuffledBag[j], shuffledBag[i]];
+    // Independent index + no-repeat shuffle bag per mode
+    const modeIndices = {
+      substack: 0,
+      cuff: 0,
+      wiki: 0,
+      twister: 0,
+      reading: 0
+    };
+
+    const shuffledBags = {
+      substack: [],
+      cuff: [],
+      wiki: [],
+      twister: [],
+      reading: []
+    };
+
+    // Teleprompter state
+    let prompterRafId = null;
+    let isPrompterPlaying = false;
+    let prompterSpeed = 1;
+    let prompterLastTime = 0;
+    let prompterScrollPos = 0;
+
+    function getNextUnseenIndex(mode, listLength) {
+      if (listLength <= 1) return 0;
+      let bag = shuffledBags[mode];
+      const currentIdx = modeIndices[mode];
+
+      if (!bag || bag.length === 0) {
+        bag = Array.from({ length: listLength }, (_, i) => i);
+        // Fisher-Yates shuffle
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [bag[i], bag[j]] = [bag[j], bag[i]];
+        }
+        // Avoid repeating the last seen item right on reshuffle
+        if (bag.length > 1 && bag[bag.length - 1] === currentIdx) {
+          [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+        }
+        shuffledBags[mode] = bag;
+      }
+      return bag.pop();
     }
-    // Avoid repeating the essay you just saw when the deck reshuffles
-    if (shuffledBag.length > 1 && shuffledBag[shuffledBag.length - 1] === currentIndex) {
-      [shuffledBag[0], shuffledBag[shuffledBag.length - 1]] = [shuffledBag[shuffledBag.length - 1], shuffledBag[0]];
-    }
-  }
-  return shuffledBag.pop();
-}
 
     const views = {
       ready: document.getElementById("view-ready"),
       research: document.getElementById("view-research"),
       transition: document.getElementById("view-transition"),
-      speak: document.getElementById("view-speak")
+      speak: document.getElementById("view-speak"),
+      prompter: document.getElementById("view-prompter")
     };
 
-    const modeCuffBtn = document.getElementById("mode-cuff");
-    const modeSubstackBtn = document.getElementById("mode-substack");
+    const modeButtons = {
+      substack: document.getElementById("mode-substack"),
+      cuff: document.getElementById("mode-cuff"),
+      wiki: document.getElementById("mode-wiki"),
+      twister: document.getElementById("mode-twister"),
+      reading: document.getElementById("mode-reading")
+    };
+
     const modeInstruction = document.getElementById("mode-instruction");
     const microLabel = document.querySelector("#view-ready .micro-label");
     const promptHeadline = document.getElementById("prompt-headline");
@@ -1116,6 +1655,7 @@ function getNextUnseenIndex(listLength) {
     const btnSpin = document.getElementById("btn-spin");
     const btnStartResearch = document.getElementById("btn-start-research");
     const btnStartSpeechDirect = document.getElementById("btn-start-speech-direct");
+    const btnOpenPrompter = document.getElementById("btn-open-prompter");
     const btnOpenSettings = document.getElementById("btn-open-settings");
 
     const researchTopic = document.getElementById("research-topic");
@@ -1137,6 +1677,19 @@ function getNextUnseenIndex(listLength) {
     const btnPauseResume = document.getElementById("btn-pause-resume");
     const btnSpinNext = document.getElementById("btn-spin-next");
 
+    const prompterLabel = document.getElementById("prompter-label");
+    const prompterTitle = document.getElementById("prompter-title");
+    const prompterMeta = document.getElementById("prompter-meta");
+    const prompterTip = document.getElementById("prompter-tip");
+    const prompterWindow = document.getElementById("prompter-window");
+    const prompterText = document.getElementById("prompter-text");
+    const prompterSpeedSlider = document.getElementById("prompter-speed");
+    const prompterSpeedVal = document.getElementById("prompter-speed-val");
+    const btnPrompterPlay = document.getElementById("btn-prompter-play");
+    const btnPrompterReset = document.getElementById("btn-prompter-reset");
+    const btnPrompterNext = document.getElementById("btn-prompter-next");
+    const speedChips = document.querySelectorAll(".speed-chip");
+
     const settingsModal = document.getElementById("settings-modal");
     const speechSlider = document.getElementById("speech-slider");
     const speechSliderVal = document.getElementById("speech-slider-val");
@@ -1157,18 +1710,34 @@ function getNextUnseenIndex(listLength) {
     }
 
     function getActiveList() {
-      return currentMode === "substack" ? substackEssays : IMPROMPTU_PROMPTS;
+      switch (currentMode) {
+        case "substack": return substackEssays;
+        case "cuff": return IMPROMPTU_PROMPTS;
+        case "wiki": return WEIRD_WIKI_PAGES;
+        case "twister": return TONGUE_TWISTERS;
+        case "reading": return READING_CHALLENGES;
+        default: return substackEssays;
+      }
     }
 
     function getCurrentItem() {
       const list = getActiveList();
-      if (!list.length) return { title: "No essays found" };
-      return list[currentIndex % list.length];
+      if (!list.length) return { title: "No items found" };
+      return list[modeIndices[currentMode] % list.length];
     }
 
     function showView(name) {
       Object.values(views).forEach((el) => el.classList.remove("active"));
       views[name].classList.add("active");
+    }
+
+    function stopPrompter() {
+      if (prompterRafId) {
+        cancelAnimationFrame(prompterRafId);
+        prompterRafId = null;
+      }
+      isPrompterPlaying = false;
+      btnPrompterPlay.textContent = "Start Scrolling";
     }
 
     function clearTimer() {
@@ -1177,6 +1746,7 @@ function getNextUnseenIndex(listLength) {
         timerInterval = null;
       }
       isPaused = false;
+      stopPrompter();
     }
 
     function playChime() {
@@ -1205,6 +1775,7 @@ function getNextUnseenIndex(listLength) {
         });
       } catch (err) {}
     }
+
     let audioCtx = null;
 
     function getAudioContext() {
@@ -1350,57 +1921,14 @@ function getNextUnseenIndex(listLength) {
 
         if (parsed.length > 0) {
           substackEssays = parsed;
-          currentIndex = 0;
-          renderReadyView();
+          modeIndices.substack = 0;
+          shuffledBags.substack = [];
+          if (currentMode === "substack") renderReadyView();
         } else {
           throw new Error("No valid rows found");
         }
       } catch (err) {
         substackEssays = [...DEFAULT_SUBSTACK_ESSAYS];
-      }
-    }
-
-    function renderReadyView() {
-      const item = getCurrentItem();
-      promptHeadline.textContent = item.title;
-
-      if (microLabel) {
-        microLabel.textContent = "READY";
-        microLabel.classList.remove("drawing");
-      }
-      if (!isShuffling) {
-        btnSpin.disabled = false;
-        btnSpin.textContent = "Spin";
-      }
-
-      if (currentMode === "substack") {
-        modeSubstackBtn.classList.add("active");
-        modeSubstackBtn.setAttribute("aria-selected", "true");
-        modeCuffBtn.classList.remove("active");
-        modeCuffBtn.setAttribute("aria-selected", "false");
-
-        modeInstruction.textContent =
-          "Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.";
-        promptPublication.style.display = "block";
-        promptPublication.style.visibility = "visible";
-        promptPublication.innerHTML = `from <em>${escapeHtml(item.publication || "Substack")}</em>`;
-        openArticleBtn.style.display = item.url ? "inline-flex" : "none";
-        openArticleBtn.style.visibility = "visible";
-        openArticleBtn.href = item.url || "#";
-        btnStartResearch.style.display = "inline-flex";
-        btnStartSpeechDirect.style.display = "none";
-      } else {
-        modeCuffBtn.classList.add("active");
-        modeCuffBtn.setAttribute("aria-selected", "true");
-        modeSubstackBtn.classList.remove("active");
-        modeSubstackBtn.setAttribute("aria-selected", "false");
-
-        modeInstruction.textContent =
-          "Spin an impromptu prompt, gather your thoughts, and speak until the ring completes.";
-        promptPublication.style.display = "none";
-        openArticleBtn.style.display = "none";
-        btnStartResearch.style.display = "inline-flex";
-        btnStartSpeechDirect.style.display = "inline-flex";
       }
     }
 
@@ -1412,10 +1940,92 @@ function getNextUnseenIndex(listLength) {
         .replace(/"/g, "&quot;");
     }
 
-    function spinPrompt() {
+    function renderReadyView() {
+      const item = getCurrentItem();
+      promptHeadline.textContent = item.title;
+
+      Object.entries(modeButtons).forEach(([mode, btn]) => {
+        const isActive = mode === currentMode;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+
+      if (microLabel) {
+        microLabel.textContent = "READY";
+        microLabel.classList.remove("drawing");
+      }
+      if (!isShuffling) {
+        btnSpin.disabled = false;
+        btnSpin.textContent = "Spin";
+      }
+
+      if (currentMode === "substack") {
+        modeInstruction.textContent =
+          "Spin a free Substack essay, read it deeply, then start the speech timer whenever you're ready.";
+        promptPublication.style.display = "block";
+        promptPublication.style.visibility = "visible";
+        promptPublication.innerHTML = `from <em>${escapeHtml(item.publication || "Substack")}</em>`;
+        openArticleBtn.style.display = item.url ? "inline-flex" : "none";
+        openArticleBtn.style.visibility = "visible";
+        openArticleBtn.textContent = "Open Article ↗";
+        openArticleBtn.href = item.url || "#";
+        btnStartResearch.style.display = "inline-flex";
+        btnStartSpeechDirect.style.display = "none";
+        btnOpenPrompter.style.display = "none";
+      } else if (currentMode === "cuff") {
+        modeInstruction.textContent =
+          "Spin an impromptu prompt, gather your thoughts, and speak until the ring completes.";
+        promptPublication.style.display = "none";
+        openArticleBtn.style.display = "none";
+        btnStartResearch.style.display = "inline-flex";
+        btnStartSpeechDirect.style.display = "inline-flex";
+        btnOpenPrompter.style.display = "none";
+      } else if (currentMode === "wiki") {
+        modeInstruction.textContent =
+          "Spin a bizarre Wikipedia rabbit hole, read up on it, and explain the story out loud.";
+        promptPublication.style.display = "block";
+        promptPublication.style.visibility = "visible";
+        promptPublication.innerHTML = `<em>${escapeHtml(item.publication || "Wikipedia")}</em>` +
+          (item.note ? `<div class="wiki-blurb">${escapeHtml(item.note)}</div>` : "");
+        openArticleBtn.style.display = item.url ? "inline-flex" : "none";
+        openArticleBtn.style.visibility = "visible";
+        openArticleBtn.textContent = "Open Wikipedia ↗";
+        openArticleBtn.href = item.url || "#";
+        btnStartResearch.style.display = "inline-flex";
+        btnStartSpeechDirect.style.display = "none";
+        btnOpenPrompter.style.display = "none";
+      } else if (currentMode === "twister") {
+        modeInstruction.textContent =
+          "Spin an advanced tongue-twister passage and read it on the scrolling teleprompter at your pace (0.25x to 2x).";
+        promptPublication.style.display = "block";
+        promptPublication.style.visibility = "visible";
+        promptPublication.innerHTML = `<em>${escapeHtml(item.level)}</em> &middot; Focus: ${escapeHtml(item.focus)}`;
+        openArticleBtn.style.display = "none";
+        btnStartResearch.style.display = "none";
+        btnStartSpeechDirect.style.display = "none";
+        btnOpenPrompter.style.display = "inline-flex";
+        btnOpenPrompter.textContent = "Open Teleprompter";
+      } else if (currentMode === "reading") {
+        modeInstruction.textContent =
+          "Spin an advanced passage, test your reading pace with the teleprompter, and sharpen your diction.";
+        promptPublication.style.display = "block";
+        promptPublication.style.visibility = "visible";
+        promptPublication.innerHTML = `<em>${escapeHtml(item.level)}</em> &middot; Speed Reading`;
+        openArticleBtn.style.display = "none";
+        btnStartResearch.style.display = "none";
+        btnStartSpeechDirect.style.display = "none";
+        btnOpenPrompter.style.display = "inline-flex";
+        btnOpenPrompter.textContent = "Open Teleprompter";
+      }
+    }
+
+    function spinPrompt(onDoneCallback) {
       if (isShuffling) return;
       const list = getActiveList();
-      if (list.length <= 1) return;
+      if (list.length <= 1) {
+        if (typeof onDoneCallback === "function") onDoneCallback();
+        return;
+      }
 
       isShuffling = true;
       btnSpin.disabled = true;
@@ -1431,7 +2041,7 @@ function getNextUnseenIndex(listLength) {
       promptHeadline.classList.remove("landed");
       promptHeadline.classList.add("shuffling");
 
-     let nextIndex = getNextUnseenIndex(list.length);
+      const nextIndex = getNextUnseenIndex(currentMode, list.length);
 
       // Decelerating schedule (~3.4s total)
       const delays = [
@@ -1440,7 +2050,7 @@ function getNextUnseenIndex(listLength) {
       ];
 
       let step = 0;
-      let lastShown = currentIndex;
+      let lastShown = modeIndices[currentMode];
 
       function tick() {
         if (step < delays.length) {
@@ -1454,7 +2064,7 @@ function getNextUnseenIndex(listLength) {
           step++;
           setTimeout(tick, delays[step - 1]);
         } else {
-          currentIndex = nextIndex;
+          modeIndices[currentMode] = nextIndex;
           renderReadyView();
           playTick(true);
 
@@ -1481,19 +2091,90 @@ function getNextUnseenIndex(listLength) {
           btnSpin.disabled = false;
           btnSpin.textContent = "Spin again";
           isShuffling = false;
+
+          if (typeof onDoneCallback === "function") onDoneCallback();
         }
       }
 
       tick();
     }
 
+    function openTeleprompter() {
+      clearTimer();
+      const item = getCurrentItem();
+      prompterLabel.textContent =
+        currentMode === "twister" ? "TONGUE TWISTER TELEPROMPTER" : "READING CHALLENGE TELEPROMPTER";
+      prompterTitle.textContent = item.title;
+      prompterMeta.textContent =
+        currentMode === "twister"
+          ? `${item.level} · Focus: ${item.focus}`
+          : `${item.level} · Speed & Articulation`;
+      prompterTip.style.display = currentMode === "reading" ? "block" : "none";
+      prompterText.textContent = item.text || "";
+
+      prompterScrollPos = 0;
+      prompterWindow.scrollTop = 0;
+      showView("prompter");
+    }
+
+    function setPrompterSpeed(val) {
+      prompterSpeed = Number(val);
+      prompterSpeedSlider.value = prompterSpeed;
+      prompterSpeedVal.textContent = `${prompterSpeed.toFixed(2).replace(/\.00$/, "")}x`;
+      speedChips.forEach((chip) => {
+        chip.classList.toggle("active", Number(chip.dataset.speed) === prompterSpeed);
+      });
+    }
+
+    function prompterLoop(timestamp) {
+      if (!isPrompterPlaying) return;
+      if (!prompterLastTime) prompterLastTime = timestamp;
+      const dt = (timestamp - prompterLastTime) / 1000;
+      prompterLastTime = timestamp;
+
+      // Base speed: 34 px/sec at 1x -> 8.5 px/sec at 0.25x, 68 px/sec at 2x
+      const pixelsPerSec = 34 * prompterSpeed;
+      prompterScrollPos += pixelsPerSec * dt;
+      prompterWindow.scrollTop = prompterScrollPos;
+
+      const maxScroll = prompterWindow.scrollHeight - prompterWindow.clientHeight;
+      if (prompterScrollPos >= maxScroll - 2) {
+        stopPrompter();
+        playChime();
+        btnPrompterPlay.textContent = "Start Scrolling";
+        return;
+      }
+
+      prompterRafId = requestAnimationFrame(prompterLoop);
+    }
+
+    function togglePrompterPlay() {
+      if (isPrompterPlaying) {
+        stopPrompter();
+      } else {
+        const maxScroll = prompterWindow.scrollHeight - prompterWindow.clientHeight;
+        if (prompterWindow.scrollTop >= maxScroll - 4) {
+          prompterScrollPos = 0;
+          prompterWindow.scrollTop = 0;
+        } else {
+          prompterScrollPos = prompterWindow.scrollTop;
+        }
+        isPrompterPlaying = true;
+        prompterLastTime = 0;
+        btnPrompterPlay.textContent = "Pause";
+        prompterRafId = requestAnimationFrame(prompterLoop);
+      }
+    }
+
     function startResearch() {
       clearTimer();
       const item = getCurrentItem();
       researchTopic.textContent = item.title;
-      if (currentMode === "substack" && item.url) {
+      if ((currentMode === "substack" || currentMode === "wiki") && item.url) {
         researchArticleLink.style.display = "inline-flex";
         researchArticleLink.href = item.url;
+        researchArticleLink.textContent =
+          currentMode === "wiki" ? "Open Wikipedia ↗" : "Open Article ↗";
       } else {
         researchArticleLink.style.display = "none";
       }
@@ -1585,25 +2266,47 @@ function getNextUnseenIndex(listLength) {
       }, 1000);
     }
 
-    modeSubstackBtn.addEventListener("click", () => {
-      currentMode = "substack";
-      currentIndex = 0;
-      shuffledBag = [];
-      renderReadyView();
+    // Event Listeners
+    Object.entries(modeButtons).forEach(([mode, btn]) => {
+      btn.addEventListener("click", () => {
+        if (isShuffling) return;
+        currentMode = mode;
+        renderReadyView();
+      });
     });
 
-    modeCuffBtn.addEventListener("click", () => {
-      currentMode = "cuff";
-      currentIndex = 0;
-      shuffledBag = [];
-      renderReadyView();
-    });
-
-    btnSpin.addEventListener("click", spinPrompt);
+    btnSpin.addEventListener("click", () => spinPrompt());
     btnStartResearch.addEventListener("click", startResearch);
     btnStartSpeechDirect.addEventListener("click", startSpeaking);
+    btnOpenPrompter.addEventListener("click", openTeleprompter);
     btnDoneResearch.addEventListener("click", openTransitionView);
     btnReadySpeak.addEventListener("click", startSpeaking);
+
+    btnPrompterPlay.addEventListener("click", togglePrompterPlay);
+    btnPrompterReset.addEventListener("click", () => {
+      stopPrompter();
+      prompterScrollPos = 0;
+      prompterWindow.scrollTop = 0;
+    });
+    btnPrompterNext.addEventListener("click", () => {
+      stopPrompter();
+      const list = getActiveList();
+      modeIndices[currentMode] = getNextUnseenIndex(currentMode, list.length);
+      openTeleprompter();
+      playTick(true);
+    });
+
+    prompterSpeedSlider.addEventListener("input", (e) => setPrompterSpeed(e.target.value));
+    speedChips.forEach((chip) => {
+      chip.addEventListener("click", () => setPrompterSpeed(chip.dataset.speed));
+    });
+
+    // Keep manual scrollbar dragging in sync
+    prompterWindow.addEventListener("scroll", () => {
+      if (!isPrompterPlaying) {
+        prompterScrollPos = prompterWindow.scrollTop;
+      }
+    });
 
     btnPauseResume.addEventListener("click", () => {
       isPaused = !isPaused;
@@ -1620,6 +2323,7 @@ function getNextUnseenIndex(listLength) {
     document.querySelectorAll(".js-close-timer").forEach((btn) => {
       btn.addEventListener("click", () => {
         clearTimer();
+        renderReadyView();
         showView("ready");
       });
     });
@@ -1659,6 +2363,7 @@ function getNextUnseenIndex(listLength) {
     });
 
     loadSettings();
+    setPrompterSpeed(1);
     renderReadyView();
     loadGoogleSheetEssays();
   </script>
